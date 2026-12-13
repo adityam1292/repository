@@ -10,8 +10,18 @@ each draft's own `index.html`.
 | 3 | `../index.html` | The main site: professional structure on beige, with year chapters |
 | 4–6 | below | Modelled on working artists' websites |
 
-Drafts 4, 5 and 6 read the same `../data/site.js` and `../data/works.js` as the main site, so any text or
+Drafts 4 and 5 read the same `../data/site.js` and `../data/works.js` as the main site, so any text or
 artwork change appears in all of them. Drafts 1 and 2 keep a snapshot of the data as it was when they were made.
+
+**Draft 6 is the chosen design.** Since December 2026 it reads its own data, `../data/2026/site.js` and
+`../data/2026/works.js`, built from the folder the artist prepared for the website ("MY WEB- 2026"):
+
+- About: his essay *Art, Structures and the Language of Existence* and his 2026 biography
+- Works: 214 works in his ten periods (2004 to 2025–2026), each with his statement for that period
+- Exhibitions: 13 shows, each with the gallery's text, photographs, works shown and, where there is one, the catalogue PDF
+
+Images are in `../images/2026/`, catalogues in `../files/catalogues/`, and `../docs/image-sources-2026.json`
+records which original file each one came from. `../tools/import-2026/` holds the script that produced them.
 
 | Draft | Modelled on | What's different |
 | --- | --- | --- |
