@@ -61,6 +61,14 @@ main { padding-bottom: 80px; }
 .q .q-by b { display: block; font-weight: 600; color: var(--ink); }
 .q .q-by span { display: block; font-size: .9rem; color: var(--muted); }
 .about .q-grid { margin-top: .3em; }
+.about .kicker { font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: -.6em; }
+.about h1 { line-height: 1.2; text-wrap: balance; }
+.about .sub { font-style: italic; color: var(--ink); margin-top: -.6em; }
+.cv { display: grid; gap: 1.6em; margin-top: .6em; }
+.cv h3 { font-weight: 500; color: var(--ink); margin-bottom: .4em; }
+.cv .cv-intro { color: var(--muted); font-size: .95rem; margin-bottom: .5em; }
+.cv li { display: grid; grid-template-columns: 6.2em minmax(0, 1fr); gap: 0 1em; padding: 3px 0; }
+.cv .y { color: var(--muted); font-variant-numeric: tabular-nums; }
 
 /* Exhibitions */
 .ex-index li a { display: grid; grid-template-columns: 4.5em minmax(0, 1fr) auto; gap: 4px 18px; padding: 16px 0; border-bottom: 1px solid var(--rule); text-decoration: none; align-items: baseline; }
@@ -74,7 +82,10 @@ main { padding-bottom: 80px; }
 .ex-head h1 { font-weight: 500; font-size: clamp(1.8rem, 4vw, 2.6rem); color: var(--ink); line-height: 1.15; }
 .ex-head .meta { color: var(--muted); }
 .ex-text { max-width: 66ch; display: grid; gap: .8em; }
-.ex-text .credit { color: var(--ink); }
+.ex-text .src { color: var(--muted); font-size: .9rem; }
+.ex-head .lede { font-size: 1.1rem; color: var(--ink); }
+.ex-head .credit { color: var(--ink); }
+.cat a { color: var(--ink); text-underline-offset: 4px; }
 .ex-imgs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .ex-imgs button { display: block; cursor: zoom-in; }
 .ex-imgs img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 3 / 2; }
@@ -82,20 +93,35 @@ main { padding-bottom: 80px; }
 .ex-imgs .wide img { aspect-ratio: auto; height: auto; }
 .ex-imgs img { object-fit: contain; background: var(--panel); }
 .ex-imgs .wide img { object-fit: cover; }
+.ex-people { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ex-work img, .ex-print img, .ex-press img { aspect-ratio: 4 / 3; }
 .ex-label { font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: -14px; }
 .ex-pn { display: flex; justify-content: space-between; gap: 12px; padding-top: 18px; border-top: 1px solid var(--rule); }
 .ex-pn a { text-decoration: none; color: var(--ink); }
 .ex-pn a:hover { text-decoration: underline; }
 
-/* Works: one filmstrip per series */
-.strip-sec { display: grid; grid-template-columns: minmax(0, 250px) minmax(0, 1fr); gap: 24px; padding-block: 30px; border-top: 1px solid var(--rule); }
-.strip-sec:first-of-type { border-top: 0; }
-.strip-info h2 { font-weight: 500; font-size: 1.2rem; color: var(--ink); line-height: 1.25; }
-.strip-info .y { color: var(--muted); margin-top: 2px; }
-.strip-info p.i { margin-top: 10px; font-size: .92rem; }
-.strip { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 10px; min-width: 0; }
+/* Works: one section per period, a filmstrip per group */
+.jump { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 4px 0 8px; }
+.jump button { color: var(--muted); font-variant-numeric: tabular-nums; }
+.jump button:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+.period { padding-top: 34px; scroll-margin-top: 12px; }
+.p-year { font-weight: 500; font-size: clamp(1.6rem, 3.6vw, 2.2rem); color: var(--ink); font-variant-numeric: tabular-nums; padding-bottom: 6px; border-bottom: 1px solid var(--rule); }
+.grp { display: grid; grid-template-columns: minmax(0, 270px) minmax(0, 1fr); gap: 18px 28px; padding-block: 24px; }
+.grp + .grp { border-top: 1px dashed var(--rule); }
+.strip-info h3 { font-weight: 500; font-size: 1.1rem; color: var(--ink); line-height: 1.25; }
+.strip-info .y { color: var(--muted); font-size: .92rem; }
+.strip-info .st-t { margin-top: 12px; color: var(--ink); font-style: italic; line-height: 1.35; }
+.strip-info p.i { margin-top: 6px; font-size: .92rem; display: -webkit-box; -webkit-line-clamp: 7; -webkit-box-orient: vertical; overflow: hidden; }
+.strip { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 10px; min-width: 0; align-self: start; }
 .strip button { flex: none; scroll-snap-align: start; cursor: zoom-in; }
-.strip img { height: 260px; width: auto; max-width: none; }
+.strip img { height: 260px; width: auto; max-width: none; background: var(--panel); }
+details.st, details.essay { grid-column: 1 / -1; }
+details.st summary, details.essay summary { cursor: pointer; color: var(--ink); text-decoration: underline; text-underline-offset: 4px; width: fit-content; }
+details.essay summary { display: flex; flex-wrap: wrap; gap: 2px 12px; align-items: baseline; text-decoration: none; }
+details.essay summary > span:first-child { text-decoration: underline; text-underline-offset: 4px; }
+details.essay summary .by { color: var(--muted); text-decoration: none; font-size: .92rem; }
+.st-body, .essay-body { max-width: 70ch; display: grid; gap: .9em; margin-top: 14px; padding: 22px 26px; background: var(--panel); }
+.st-body .sub { font-style: italic; color: var(--ink); }
 
 /* Contact */
 .contact { display: grid; gap: 8px; max-width: 60ch; }
@@ -113,9 +139,12 @@ dialog.lb::backdrop { background: var(--bg); }
 .lb-bot button, .lb-top button { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
 
 @media (max-width: 760px) {
-  .strip-sec { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .grp { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .cv li { grid-template-columns: 5.2em minmax(0, 1fr); }
+  .st-body, .essay-body { padding: 16px 18px; }
   .strip img { height: 200px; }
   .ex-imgs { grid-template-columns: minmax(0, 1fr); }
+  .ex-people { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .q-grid { grid-template-columns: minmax(0, 1fr); }
   .q .q-text { font-size: 1.12rem; }
   .ex-index li a { grid-template-columns: 3.6em minmax(0, 1fr); }
